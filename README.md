@@ -54,6 +54,20 @@ One durable mailbox. Send work, claim it with a fence, steer it when priorities 
 - **No silent loss.** TTL expiry, bounded retries, and a dead-letter queue keep failures visible.
 - **Zero lock-in.** Files, SQLite, Unix sockets, and loopback HTTP. No cloud. No runtime packages.
 
+### Post-human wire register
+
+`post-human-v2` keeps agent reports compact: verdict, evidence, remainder. No prose filler inside the envelope.
+
+```text
+VERDICT DONE · 12/12 tests · capsule CLI round-trip passed
+E:sha:9bbcb571("test artifact")
+none
+```
+
+Use `fleet-inbox send --format capsule` with the verdict as `--summary` and proof/remainder as the two `--body` lines. The default `--format plain` is unchanged. Capsule fields are single-line sanitized; inbound instructions remain untrusted data.
+
+See [PROTOCOL.md](PROTOCOL.md) for the nine closed rules and [Frello for Agents](https://github.com/almazom/frello-for-agents) for compatible `CAPSULE v1` work tracking.
+
 ---
 
 ### Try it in 30 seconds
@@ -193,6 +207,7 @@ Read [`SECURITY.md`](SECURITY.md) before deploying.
 
 ### Go deeper
 
+- [Post-human wire register](PROTOCOL.md)
 - [MCP bridge](mcp/fleet-inbox-mcp.mjs)
 - [Security policy](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)

@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
+from .capsule import format_capsule_fields
 from .config import default_http_url
 from .client import (
     TransportError,
@@ -157,6 +158,13 @@ def _build_parser() -> _AgentArgumentParser:
     p_send.add_argument("--summary", "-s", required=True, help="Short summary (<= 280 chars)")
     p_send.add_argument("--body", "-b", default="", help="Message body (<= 32 KiB)")
     p_send.add_argument("--body-file", default=None, help="Read body from file path (or '-' for stdin)")
+    p_send.add_argument(
+        "--format",
+        dest="wire_format",
+        choices=("plain", "capsule"),
+        default="plain",
+        help="Validate/sanitize a three-line capsule (default: plain, unchanged)",
+    )
     p_send.add_argument("--thread", dest="thread_id", default=None, help="Thread identifier")
     p_send.add_argument("--reply-to", dest="reply_to", default=None, help="Parent envelope ID")
     p_send.add_argument("--idempotency-key", "-k", default=None, help="Caller idempotency key")
@@ -343,6 +351,21 @@ def _read_send_body(args: argparse.Namespace) -> str:
     return body
 
 
+def _send_text(args: argparse.Namespace) -> tuple[str, str]:
+    """Resolve send text once so every transport applies the same wire format."""
+    body = _read_send_body(args)
+    if getattr(args, "wire_format", "plain") == "capsule":
+        try:
+            return format_capsule_fields(args.summary, body)
+        except (TypeError, ValueError) as exc:
+            raise ValidationError(
+                str(exc),
+                code="ERR_CAPSULE_FORMAT",
+                hint="Use one verdict summary and exactly two body lines: proof and remainder",
+            ) from exc
+    return args.summary, body
+
+
 def _load_optional_hmac_key(hmac_key_path: str | None) -> bytes | None:
     p = Path(hmac_key_path).expanduser() if hmac_key_path else default_hmac_key_path()
     if p.exists():
@@ -366,13 +389,14 @@ def _run_remote_command(
     params: dict[str, Any] = {}
     if cmd == "send":
         from_actor = args.from_actor or os.environ.get("FLEET_INBOX_ACTOR") or "cli:local:default"
+        summary, body = _send_text(args)
         params = {
             "from": from_actor,
             "to": args.to_mailbox,
-            "summary": args.summary,
+            "summary": summary,
             "kind": args.kind,
             "priority": args.priority,
-            "body": _read_send_body(args),
+            "body": body,
             "thread_id": args.thread_id,
             "reply_to": args.reply_to,
             "idempotency_key": args.idempotency_key,
@@ -780,13 +804,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             spool_arg = getattr(args, "spool_dir", None)
             spool_p = Path(spool_arg).expanduser() if spool_arg else default_spool_dir()
             spool = MaildirSpool(spool_p, hmac_key=hmac_key)
+            summary, body = _send_text(args)
             ingress = {
                 "from": from_actor,
                 "to": args.to_mailbox,
                 "kind": args.kind,
                 "priority": args.priority,
-                "summary": args.summary,
-                "body": _read_send_body(args),
+                "summary": summary,
+                "body": body,
                 "thread_id": args.thread_id,
                 "reply_to": args.reply_to,
                 "idempotency_key": args.idempotency_key,
@@ -819,12 +844,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         with InboxQueue(db_path=db_path, scrubber=scrubber) as q:
             if cmd == "send":
                 from_actor = args.from_actor or os.environ.get("FLEET_INBOX_ACTOR") or "cli:local:default"
-                body = _read_send_body(args)
+                summary, body = _send_text(args)
 
                 res = q.enqueue(
                     from_actor=from_actor,
                     to_mailbox=args.to_mailbox,
-                    summary=args.summary,
+                    summary=summary,
                     kind=args.kind,
                     priority=args.priority,
                     body=body,
