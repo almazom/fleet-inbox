@@ -273,14 +273,19 @@ def verify_payload_signature(key: bytes | str, payload: Mapping[str, Any], signa
 
 
 def get_uds_peer_pid(sock: socket.socket) -> int | None:
-    """Extract peer PID on macOS Unix Domain Socket via `LOCAL_PEERPID` (`0x002`)."""
-    if sys.platform != "darwin":
-        return None
+    """Extract peer PID on Unix Domain Socket (macOS `LOCAL_PEERPID`, Linux `SO_PEERCRED`)."""
     try:
-        raw = sock.getsockopt(_SOL_LOCAL, _LOCAL_PEERPID, 4)
-        if len(raw) == 4:
-            pid = int(struct.unpack("i", raw)[0])
-            return pid if pid > 0 else None
+        if sys.platform == "darwin":
+            raw = sock.getsockopt(_SOL_LOCAL, _LOCAL_PEERPID, 4)
+            if len(raw) == 4:
+                pid = int(struct.unpack("i", raw)[0])
+                return pid if pid > 0 else None
+        elif sys.platform.startswith("linux") and hasattr(socket, "SO_PEERCRED"):
+            cred_size = struct.calcsize("3i")
+            raw = sock.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, cred_size)
+            if len(raw) == cred_size:
+                pid, _uid, _gid = struct.unpack("3i", raw)
+                return int(pid) if pid > 0 else None
     except OSError:
         return None
     return None
