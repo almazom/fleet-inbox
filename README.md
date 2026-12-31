@@ -10,6 +10,8 @@
   <strong>Lightweight, zero-dependency, post-human agent mailroom — Maildir + SQLite + Priority Queue &amp; Steer.</strong>
 </p>
 
+<p align="center"><strong>English</strong> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
+
 <p align="center">
   <img src="https://img.shields.io/badge/v0.1.0-0d5cab?style=flat-square" alt="v0.1.0">
   <img src="https://img.shields.io/badge/python-3.11%2B-141413?style=flat-square" alt="Python 3.11+">
@@ -20,11 +22,11 @@
 
 ---
 
-### The problem
+### Why chat threads fail agents
 
-Agent work moves faster than human attention.
+Agents move faster than human attention.
 
-Chat threads forget. Retries duplicate. Offline workers lose context. Urgent steer messages get buried under routine progress reports.
+Chat threads were built for conversation, not durable work. They forget. Retries duplicate. Offline workers lose context. Urgent steer messages get buried under routine progress reports.
 
 <p align="center">
   <picture>
@@ -34,9 +36,9 @@ Chat threads forget. Retries duplicate. Offline workers lose context. Urgent ste
   </picture>
 </p>
 
-### The idea
+### A pneumatic mailroom for agent work
 
-One durable mailbox. Send work, claim it with a fence, steer it when priorities change, and close it with a verdict.
+Picture a mailroom where every envelope has a sender, a priority, and a lease. A P0 steer capsule shoots straight to the worker. Routine P2 reports wait their turn. Nothing gets lost. A stale worker cannot touch the queue after its fence has advanced.
 
 ```text
   producer ──► signed Maildir ──► SQLite WAL queue ──(lease)──► worker
@@ -45,9 +47,9 @@ One durable mailbox. Send work, claim it with a fence, steer it when priorities 
                              P0 urgent steer overtakes P2
 ```
 
----
+Maildir carries work across offline gaps. SQLite orders it. Leases decide who may act. The dead-letter lane keeps poison visible.
 
-### Four rules
+### Four iron rules
 
 - **Durable by default.** SQLite WAL survives restarts; signed Maildir envelopes bridge offline workers.
 - **No duplicate delivery.** Idempotency keys and monotonic lease fences make retries safe.
@@ -56,7 +58,7 @@ One durable mailbox. Send work, claim it with a fence, steer it when priorities 
 
 ### Post-human wire register
 
-`post-human-v2` keeps agent reports compact: verdict, evidence, remainder. No prose filler inside the envelope.
+Inside an envelope, prose is overhead. `post-human-v2` gives every report the same three lines: verdict, evidence, remainder.
 
 ```text
 VERDICT DONE · 12/12 tests · capsule CLI round-trip passed
@@ -64,9 +66,9 @@ E:sha:9bbcb571("test artifact")
 none
 ```
 
-Use `fleet-inbox send --format capsule` with the verdict as `--summary` and proof/remainder as the two `--body` lines. The default `--format plain` is unchanged. Capsule fields are single-line sanitized; inbound instructions remain untrusted data.
+Send it with `fleet-inbox send --format capsule`: line 1 becomes `--summary`; lines 2 and 3 become the two `--body` lines. The default `--format plain` stays unchanged. Capsule fields are single-line sanitized. Inbound instructions remain untrusted data.
 
-See [PROTOCOL.md](PROTOCOL.md) for the nine closed rules and [Frello for Agents](https://github.com/almazom/frello-for-agents) for compatible `CAPSULE v1` work tracking.
+Read the nine closed rules in [PROTOCOL.md](PROTOCOL.md), or pair reports with [Frello for Agents](https://github.com/almazom/frello-for-agents) `CAPSULE v1` work tracking.
 
 ---
 
@@ -128,7 +130,7 @@ fleet-inbox send \
   </picture>
 </p>
 
-`fleet-inbox` keeps the transport boring and the semantics strict.
+The transport stays ordinary. The semantics stay strict.
 
 - **Signed Maildir spool.** Atomic `tmp → new → cur → dead` moves, fsync-before-publish, bounded drains, and HMAC-verified identity preservation.
 - **SQLite WAL queue.** `BEGIN IMMEDIATE` transactions, monotonic lease fences, indexed priority ordering, and crash-safe expired-lease reaping.
@@ -137,6 +139,32 @@ fleet-inbox send \
 - **TTL and backoff.** Expiry is deterministic; `nack` applies exponential backoff before retry or explicit dead-lettering.
 - **One-shot `consume`.** Atomically terminalizes eligible queued reports in one transaction. By default it consumes `progress` and `result_verdict`, leaving P0 alerts and questions untouched.
 - **Hybrid quota snapshots.** Producers can merge several local provider CLIs into one normalized envelope; consumers select the latest `generated_utc` snapshot and route on remaining headroom. No quota provider is required or bundled.
+
+### Works With Every Agent Harness
+
+| Harness | Transport | Setup |
+|---|---|---|
+| **Claude Code** | Plugin + stdio MCP | [Plugin guide](integrations/claude-code/README.md) |
+| **DeepSeek Harness (`DSH`)** | Plugin bundle + stdio MCP | [DSH guide](integrations/dsh-plugin/README.md) |
+| **Cursor, Codex, Antigravity, OpenCode, Kimi, ZCode** | stdio MCP | [MCP contract](integrations/mcp/README.md) |
+| **Any CLI-capable agent** | Direct CLI | Install `fleet-inbox` and call the commands above |
+
+```json
+{
+  "mcpServers": {
+    "fleet-inbox": {
+      "command": "node",
+      "args": ["mcp/fleet-inbox-mcp.mjs"],
+      "env": {
+        "FLEET_INBOX_DB": "~/.fleet-inbox/inbox.db",
+        "FLEET_INBOX_TRANSPORT": "sqlite"
+      }
+    }
+  }
+}
+```
+
+The bridge in [`mcp/fleet-inbox-mcp.mjs`](mcp/fleet-inbox-mcp.mjs) exposes `send`, `poll`, `claim`, `ack`, `done`, `nack`, and `status` over stdio. It pins the configured database and transport so spooled sends and SQLite reads cannot split into separate queues.
 
 ### Transports
 
@@ -166,32 +194,6 @@ All defaults are portable and can be overridden without code changes.
 | `FLEET_INBOX_DEFAULT_TZ` | `UTC` | IANA timezone for quiet hours |
 | `FLEET_INBOX_TOKEN` | unset | Scoped bearer capability token |
 | `FLEET_INBOX_OBS_DISABLE` | unset | Set `1` to disable optional telemetry |
-
-### Works With Every Agent Harness
-
-| Harness | Transport | Setup |
-|---|---|---|
-| **Claude Code** | Plugin + stdio MCP | [Plugin guide](integrations/claude-code/README.md) |
-| **DeepSeek Harness (`DSH`)** | Plugin bundle + stdio MCP | [DSH guide](integrations/dsh-plugin/README.md) |
-| **Cursor, Codex, Antigravity, OpenCode, Kimi, ZCode** | stdio MCP | [MCP contract](integrations/mcp/README.md) |
-| **Any CLI-capable agent** | Direct CLI | Install `fleet-inbox` and call the commands below |
-
-```json
-{
-  "mcpServers": {
-    "fleet-inbox": {
-      "command": "node",
-      "args": ["mcp/fleet-inbox-mcp.mjs"],
-      "env": {
-        "FLEET_INBOX_DB": "~/.fleet-inbox/inbox.db",
-        "FLEET_INBOX_TRANSPORT": "sqlite"
-      }
-    }
-  }
-}
-```
-
-The bridge in [`mcp/fleet-inbox-mcp.mjs`](mcp/fleet-inbox-mcp.mjs) exposes `send`, `poll`, `claim`, `ack`, `done`, `nack`, and `status` over stdio, pinned to the configured database and transport to prevent split-brain between spooled sends and SQLite reads.
 
 ### Security summary
 
