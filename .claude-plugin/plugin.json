@@ -1,0 +1,17 @@
+{
+  "name": "fleet-inbox",
+  "version": "0.1.0",
+  "description": "Durable local agent mailroom with Maildir, SQLite priorities, leases, dead-letter handling, and P0 steer.",
+  "author": {
+    "name": "fleet-inbox contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "mailbox",
+    "mcp",
+    "sqlite",
+    "maildir",
+    "local-first"
+  ]
+}

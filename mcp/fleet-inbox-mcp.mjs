@@ -80,7 +80,7 @@ function trimPayload (obj) {
 const TOOLS = [
   {
     name: 'inbox_send',
-    description: 'Send msg',
+    description: 'Send a durable envelope.',
     inputSchema: {
       type: 'object',
       required: ['to', 'summary'],
@@ -108,7 +108,7 @@ const TOOLS = [
   },
   {
     name: 'inbox_poll',
-    description: 'Peek box',
+    description: 'Peek without leasing.',
     inputSchema: {
       type: 'object',
       required: ['to'],
@@ -129,7 +129,7 @@ const TOOLS = [
   },
   {
     name: 'inbox_claim',
-    description: 'Claim msg',
+    description: 'Lease the next eligible message.',
     inputSchema: {
       type: 'object',
       required: ['to', 'actor'],
@@ -149,10 +149,10 @@ const TOOLS = [
   },
   {
     name: 'inbox_ack',
-    description: 'Ack lease',
+    description: 'Acknowledge a leased message.',
     inputSchema: {
       type: 'object',
-      required: ['id'],
+      required: ['id', 'fence'],
       properties: {
         id: { type: 'string' },
         fence: { type: 'integer' },
@@ -170,10 +170,10 @@ const TOOLS = [
   },
   {
     name: 'inbox_done',
-    description: 'Done msg',
+    description: 'Finish a leased message.',
     inputSchema: {
       type: 'object',
-      required: ['id'],
+      required: ['id', 'fence'],
       properties: {
         id: { type: 'string' },
         fence: { type: 'integer' },
@@ -193,10 +193,10 @@ const TOOLS = [
   },
   {
     name: 'inbox_nack',
-    description: 'Retry/DLQ',
+    description: 'Retry or dead-letter a message.',
     inputSchema: {
       type: 'object',
-      required: ['id'],
+      required: ['id', 'fence'],
       properties: {
         id: { type: 'string' },
         fence: { type: 'integer' },
@@ -214,7 +214,7 @@ const TOOLS = [
   },
   {
     name: 'inbox_status',
-    description: 'Queue stat',
+    description: 'Read queue or DLQ status.',
     inputSchema: {
       type: 'object',
       properties: {

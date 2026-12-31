@@ -19,6 +19,8 @@ First community-ready export.
 - Added light/dark SVG identity and architecture assets plus Cyclops P0 story art aligned with the Frello for Agents family voice.
 - Polished public module docstrings and removed internal task/incident labels.
 - Added Linux/macOS CI, packaging smoke tests, CLI smoke tests, and a leak scanner.
+- Added a documented stdio MCP contract, a configuration-only DSH plugin bundle, and a Claude Code plugin manifest.
+- Expanded the suite to 125 tests, including 26 MCP protocol tests and 21 integration-manifest tests.
 
 ### Verification
 

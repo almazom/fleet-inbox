@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "fleet-inbox",
+    "description": "Expose the local fleet-inbox mailroom to DeepSeek Harness through the zero-dependency stdio MCP bridge.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="fleet-inbox">
+  <title>fleet-inbox</title>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#FFFFFF" stroke="#D7DCE2" stroke-width="2"/>
+  <path d="M18 22 L30 22 L36 15 L48 15" fill="none" stroke="#0D5CAB" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 29 L33 29 L39 23 L48 23" fill="none" stroke="#6F8FB8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="12" y="22" width="40" height="28" rx="5" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="4.2"/>
+  <path d="M14 24 L32 39 L50 24" fill="none" stroke="#0F0F0F" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="12" y="54" width="40" height="3" fill="#0D5CAB"/>
+</svg>

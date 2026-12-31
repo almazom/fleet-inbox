@@ -1,0 +1,13 @@
+- insert:
+    - id: fleet-inbox-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: fleet-inbox
+        transport: stdio
+        command: !!js process.execPath
+        args: !!js "[process.env.FLEET_INBOX_MCP_PATH || 'mcp/fleet-inbox-mcp.mjs']"
+        cwd: !!js "process.env.FLEET_INBOX_ROOT || process.cwd()"
+        env:
+          FLEET_INBOX_TRANSPORT: sqlite
+          FLEET_INBOX_DB: !!js "process.env.FLEET_INBOX_DB || ''"
+        failOnStartupError: true

@@ -2,29 +2,32 @@
 
 ## Verdict
 
-**GO for export quality; HOLD for pushing the local docstring polish until the operator confirms the existing public repository.** The export is clean, installable, tested, and contains no detected personal, network, credential, or excluded-file artifacts. This task did not create a remote or push. The existing `origin/main` is `0ee6cd4`; local `main` contains an additional unpushed documentation-polish commit.
+**GO for export quality; HOLD for pushing the local integration and documentation work until the operator confirms the existing public repository.** The export is clean, installable, tested, and contains no detected personal, network, credential, or excluded-file artifacts. This task did not create a remote or push. The existing `origin/main` is `35ef9bb`; local `main` contains additional unpushed integration and documentation work.
 
 ## Export
 
 - Path: `~/projects/fleet-inbox-oss-export`
 - Branch: `main`
-- Public files: 50, including this report
+- Public files: 62, including this report
 - Runtime dependencies: none
-- Public origin: `origin/main` at `0ee6cd4`
-- Local state: one additional unpushed docstring-polish commit
+- Public origin: `origin/main` at `35ef9bb`
+- Local state: additional unpushed integration and documentation work
 
 ## Measured verification
 
 | Check | Result | Evidence |
 |---|---|---|
-| Unit suite | **78 tests, OK** | `python3 -m unittest discover -s tests -q` |
-| Warnings-as-errors | **78 tests, OK** | `python3.12 -W error -m unittest discover -s tests -q` |
+| Unit suite | **125 tests, OK** | `python3 -m unittest discover -s tests -q` |
+| Warnings-as-errors | **125 tests, OK** | `python3.12 -W error -m unittest discover -s tests -q` |
 | Editable install | **PASS** | Python 3.14 venv, `pip install --no-deps --no-build-isolation -e .` |
 | CLI smoke | **PASS** | installed `fleet-inbox --help`, 43 lines |
 | Wheel build | **PASS** | `fleet_inbox-0.1.0-py3-none-any.whl` |
 | Two-actor lifecycle | **PASS** | send → poll → claim → ack → done; P0 steer queues first |
 | README quickstart | **PASS** | executable `CLAIM_JSON` flow, including hostile ambient spool configuration |
 | MCP/shell syntax | **PASS** | `node --check`, `bash -n` |
+| MCP contract suite | **26 tests, OK** | initialize, tools/list, tools/call, lifecycle, ordering, split-brain controls |
+| Integration manifests | **21 tests, OK** | DSH bundle, Claude Code plugin, MCP docs, README links |
+| DSH bundle package | **PASS** | `npm pack --dry-run --ignore-scripts` includes patch, locale, docs, icon, README, manifest |
 | SVG assets | **PASS** | all SVG files parse as XML; light/dark story art inspected |
 | Generic leak scan | **0 content hits + 0 artifact hits** | 13 exact regexes plus forbidden-path rules printed by `tools/leak_scan.py` |
 | Private denylist scan | **0 hits** | 6 exact regexes printed by the private audit run |
@@ -42,7 +45,7 @@ This is an itemized export self-audit, not an external certification.
 | Category | Score | Basis |
 |---|---:|---|
 | Secret and privacy hygiene | 25/25 | generic + private denylist scans, controls, artifact audit |
-| Tests and behavior | 20/20 | 78 tests, warnings-as-errors, two-actor lifecycle |
+| Tests and behavior | 20/20 | 125 tests, warnings-as-errors, MCP lifecycle, two-actor lifecycle |
 | Packaging and install | 15/15 | editable install, CLI smoke, wheel build |
 | Documentation and community | 15/15 | Frello-family README/storytelling, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CHANGELOG |
 | CI and reproducibility | 12/15 | Linux/macOS matrix defined; Linux not executed locally |
@@ -51,7 +54,7 @@ This is an itemized export self-audit, not an external certification.
 
 ## Family brand benchmark
 
-The public Frello for Agents repository was reviewed directly at `~/temp/frello-for-agents`, including `README.md`, `LICENSE`, `assets/`, architecture docs, contributing guide, and source docstrings.
+The public Frello for Agents repository was reviewed, including `README.md`, `LICENSE`, `assets/`, architecture docs, contributing guide, and source docstrings.
 
 The export matches the family voice and visual system:
 
@@ -61,11 +64,12 @@ The export matches the family voice and visual system:
 - problem → idea → four rules → quickstart → architecture → go-deeper storytelling;
 - executable quickstart with no placeholder tokens;
 - concise public module docstrings with no internal task or incident labels;
+- zero-dependency MCP, DSH, and Claude Code integration scaffolds with contract tests;
 - MIT license text aligned with the sibling project.
 
 ## Subtle items for human glance
 
-1. `origin/main` already exists at `0ee6cd4`; the local docstring-polish commit is unpushed. Confirm public-repository intent before any push.
+1. `origin/main` already exists at `35ef9bb`; the local integration commit is unpushed. Confirm public-repository intent before any push.
 2. Linux CI is defined but was not executed on this macOS host.
 3. Unix peer-PID identity is macOS-specific; other platforms should use tokens.
 4. Confirm the intended owner, name, and visibility of the existing origin.
@@ -80,6 +84,7 @@ Private operational evidence, field notes, fleet-only wave/quota/delegate script
 
 - Linux execution and the hosted GitHub Actions matrix.
 - External security review or formal vulnerability disclosure process.
+- Live installation of the DSH and Claude Code scaffolds into those clients; manifests and MCP behavior are tested, but no client profile was mutated.
 - Who created and pushed the existing origin; further publish authority remains with the operator.
 
 ## Proof files

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "fleet-inbox": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/fleet-inbox-mcp.mjs"],
+      "env": {
+        "FLEET_INBOX_TRANSPORT": "sqlite"
+      }
+    }
+  }
+}

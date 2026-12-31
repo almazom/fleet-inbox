@@ -153,7 +153,7 @@ All defaults are portable and can be overridden without code changes.
 | `FLEET_INBOX_TOKEN` | unset | Scoped bearer capability token |
 | `FLEET_INBOX_OBS_DISABLE` | unset | Set `1` to disable optional telemetry |
 
-### Works with every agent harness
+### Works With Every Agent Harness
 
 | Harness | Transport | Setup |
 |---|---|---|
