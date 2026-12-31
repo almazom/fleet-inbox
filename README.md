@@ -209,17 +209,17 @@ Read [`SECURITY.md`](SECURITY.md) before deploying.
 
 ### Holiday Edition Deck (`01 / 07` – `07 / 07`)
 
-A 7-slide visual walkthrough for humans — also available in [Русский](README.ru.md#новогодняя-презентация-01--07--07--07) and [简体中文](README.zh-CN.md#新年特辑演示文稿01--07--07--07).
+A 7-slide visual walkthrough for humans — **[Open click-through deck](docs/deck/en/01.md)** · **[Interactive slider](https://almazom.github.io/fleet-inbox/?lang=en#1)** · also in [Русский](README.ru.md#новогодняя-презентация-01--07--07--07) and [简体中文](README.zh-CN.md#新年特辑演示文稿01--07--07--07).
 
 <p align="center">
-  <img src="assets/deck/en/slide-01.jpg" alt="Slide 01 / 07 — Pneumatic mail for AI agents" width="760" />
+  <a href="docs/deck/en/01.md">
+    <img src="assets/deck/preview-en.webp" alt="Animated preview of the 7-slide fleet-inbox Holiday Edition Deck" width="760" />
+  </a>
 </p>
 
-| | |
-|---|---|
-| ![Slide 02 / 07 — Why agents lose the plot](assets/deck/en/slide-02.jpg) | ![Slide 03 / 07 — Priority overtakes the noise](assets/deck/en/slide-03.jpg) |
-| ![Slide 04 / 07 — Four rules. Zero lost messages.](assets/deck/en/slide-04.jpg) | ![Slide 05 / 07 — Speak agent, save 70% tokens](assets/deck/en/slide-05.jpg) |
-| ![Slide 06 / 07 — One mailroom. Every harness.](assets/deck/en/slide-06.jpg) | ![Slide 07 / 07 — Ship with calm priorities.](assets/deck/en/slide-07.jpg) |
+| [`01`](docs/deck/en/01.md) | [`02`](docs/deck/en/02.md) | [`03`](docs/deck/en/03.md) | [`04`](docs/deck/en/04.md) | [`05`](docs/deck/en/05.md) | [`06`](docs/deck/en/06.md) | [`07`](docs/deck/en/07.md) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| [![01](assets/deck/en/slide-01.jpg)](docs/deck/en/01.md) | [![02](assets/deck/en/slide-02.jpg)](docs/deck/en/02.md) | [![03](assets/deck/en/slide-03.jpg)](docs/deck/en/03.md) | [![04](assets/deck/en/slide-04.jpg)](docs/deck/en/04.md) | [![05](assets/deck/en/slide-05.jpg)](docs/deck/en/05.md) | [![06](assets/deck/en/slide-06.jpg)](docs/deck/en/06.md) | [![07](assets/deck/en/slide-07.jpg)](docs/deck/en/07.md) |
 
 ---
 

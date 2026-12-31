@@ -209,17 +209,17 @@ fleet-inbox send \
 
 ### Новогодняя презентация (`01 / 07` – `07 / 07`)
 
-7 наглядных слайдов для людей — также доступно на [English](README.md#holiday-edition-deck-01--07--07--07) и [简体中文](README.zh-CN.md#新年特辑演示文稿01--07--07--07).
+7 наглядных слайдов для людей — **[Открыть пошаговую колоду](docs/deck/ru/01.md)** · **[Интерактивный слайдер](https://almazom.github.io/fleet-inbox/?lang=ru#1)** · также на [English](README.md#holiday-edition-deck-01--07--07--07) и [简体中文](README.zh-CN.md#新年特辑演示文稿01--07--07--07).
 
 <p align="center">
-  <img src="assets/deck/ru/slide-01.jpg" alt="Слайд 01 / 07 — Пневмопочта для ИИ-агентов" width="760" />
+  <a href="docs/deck/ru/01.md">
+    <img src="assets/deck/preview-ru.webp" alt="Анимированное превью 7 слайдов презентации fleet-inbox" width="760" />
+  </a>
 </p>
 
-| | |
-|---|---|
-| ![Слайд 02 / 07 — Почему агенты теряют нить](assets/deck/ru/slide-02.jpg) | ![Слайд 03 / 07 — Приоритет обгоняет шум](assets/deck/ru/slide-03.jpg) |
-| ![Слайд 04 / 07 — Четыре правила. Ноль потерь.](assets/deck/ru/slide-04.jpg) | ![Слайд 05 / 07 — Постчеловеческий регистр](assets/deck/ru/slide-05.jpg) |
-| ![Слайд 06 / 07 — Одна почтовая. Любой харнес.](assets/deck/ru/slide-06.jpg) | ![Слайд 07 / 07 — Финал и поздравление](assets/deck/ru/slide-07.jpg) |
+| [`01`](docs/deck/ru/01.md) | [`02`](docs/deck/ru/02.md) | [`03`](docs/deck/ru/03.md) | [`04`](docs/deck/ru/04.md) | [`05`](docs/deck/ru/05.md) | [`06`](docs/deck/ru/06.md) | [`07`](docs/deck/ru/07.md) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| [![01](assets/deck/ru/slide-01.jpg)](docs/deck/ru/01.md) | [![02](assets/deck/ru/slide-02.jpg)](docs/deck/ru/02.md) | [![03](assets/deck/ru/slide-03.jpg)](docs/deck/ru/03.md) | [![04](assets/deck/ru/slide-04.jpg)](docs/deck/ru/04.md) | [![05](assets/deck/ru/slide-05.jpg)](docs/deck/ru/05.md) | [![06](assets/deck/ru/slide-06.jpg)](docs/deck/ru/06.md) | [![07](assets/deck/ru/slide-07.jpg)](docs/deck/ru/07.md) |
 
 ---
 

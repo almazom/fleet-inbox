@@ -209,17 +209,17 @@ fleet-inbox send \
 
 ### 新年特辑演示文稿（`01 / 07` – `07 / 07`）
 
-面向人类读者的 7 页图文导览 —— 同时提供 [English](README.md#holiday-edition-deck-01--07--07--07) 和 [Русский](README.ru.md#новогодняя-презентация-01--07--07--07) 版本。
+面向人类读者的 7 页图文导览 —— **[逐页浏览](docs/deck/zh/01.md)** · **[交互式幻灯片](https://almazom.github.io/fleet-inbox/?lang=zh#1)** · 同时提供 [English](README.md#holiday-edition-deck-01--07--07--07) 和 [Русский](README.ru.md#новогодняя-презентация-01--07--07--07) 版本。
 
 <p align="center">
-  <img src="assets/deck/zh/slide-01.jpg" alt="第 01 / 07 页 — AI 智能体的气动邮件" width="760" />
+  <a href="docs/deck/zh/01.md">
+    <img src="assets/deck/preview-zh.webp" alt="fleet-inbox 7 页演示文稿动画预览" width="760" />
+  </a>
 </p>
 
-| | |
-|---|---|
-| ![第 02 / 07 页 — 为什么智能体会丢掉重点](assets/deck/zh/slide-02.jpg) | ![第 03 / 07 页 — 紧急 P0 超越日常噪声](assets/deck/zh/slide-03.jpg) |
-| ![第 04 / 07 页 — 四条铁律，零消息丢失](assets/deck/zh/slide-04.jpg) | ![第 05 / 07 页 — 用智能体语言省下 70% Token](assets/deck/zh/slide-05.jpg) |
-| ![第 06 / 07 页 — 一个邮局，连接所有框架](assets/deck/zh/slide-06.jpg) | ![第 07 / 07 页 — 冷静排优，安心交付 · 新年快乐！](assets/deck/zh/slide-07.jpg) |
+| [`01`](docs/deck/zh/01.md) | [`02`](docs/deck/zh/02.md) | [`03`](docs/deck/zh/03.md) | [`04`](docs/deck/zh/04.md) | [`05`](docs/deck/zh/05.md) | [`06`](docs/deck/zh/06.md) | [`07`](docs/deck/zh/07.md) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| [![01](assets/deck/zh/slide-01.jpg)](docs/deck/zh/01.md) | [![02](assets/deck/zh/slide-02.jpg)](docs/deck/zh/02.md) | [![03](assets/deck/zh/slide-03.jpg)](docs/deck/zh/03.md) | [![04](assets/deck/zh/slide-04.jpg)](docs/deck/zh/04.md) | [![05](assets/deck/zh/slide-05.jpg)](docs/deck/zh/05.md) | [![06](assets/deck/zh/slide-06.jpg)](docs/deck/zh/06.md) | [![07](assets/deck/zh/slide-07.jpg)](docs/deck/zh/07.md) |
 
 ---
 
