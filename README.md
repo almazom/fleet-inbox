@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-banner-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-banner.svg" />
-    <img src="assets/hero-banner.svg" alt="fleet-inbox for agents" width="440" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-lockup-dark.jpg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-lockup-light.jpg" />
+    <img src="assets/hero-lockup-light.jpg" alt="fleet-inbox for agents" width="440" />
   </picture>
 </p>
 
