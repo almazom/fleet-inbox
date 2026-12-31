@@ -1,12 +1,8 @@
 """Shared zstd codec helpers (single-shot libzstd via ctypes + stdlib fallback).
 
-Why this exists: the previous `_compress_zstd` fallback
-invoked the `zstd` CLI over a stdin PIPE, which produces frames with an UNKNOWN
-content size (`ZSTD_getFrameContentSize` = UINT64_MAX). Our reader's libzstd path
-requires a known size and rejected those frames, silently dropping codec-1 rows
-(a pre-existing test failure on Python < 3.14 hosts). Single-shot
-`ZSTD_compress` always writes the content size into the frame header, so frames
-are self-describing and portable to every decoder.
+Single-shot `ZSTD_compress` writes the content size into the frame header, so
+frames are self-describing and portable to every decoder. The shared helper
+keeps Python 3.14 stdlib and libzstd fallback behavior consistent.
 """
 
 from __future__ import annotations

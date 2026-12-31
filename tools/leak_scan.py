@@ -128,6 +128,7 @@ FORBIDDEN_SUFFIXES = frozenset(
     }
 )
 CONTENT_SKIP_PREFIXES = (".git/objects/", ".git/hooks/")
+CONTENT_SKIP_SUFFIXES = frozenset({".jpg", ".jpeg", ".png", ".gif", ".webp", ".ico", ".pdf", ".zip", ".gz", ".zst", ".whl"})
 DEV_ENV_NAMES = frozenset({".venv", "venv"})
 
 
@@ -156,6 +157,8 @@ def iter_files(root: Path, *, allow_dev_env: bool = False):
             continue
         rel = path.relative_to(root)
         if rel.as_posix().startswith(CONTENT_SKIP_PREFIXES):
+            continue
+        if rel.suffix.lower() in CONTENT_SKIP_SUFFIXES:
             continue
         if allow_dev_env and _is_dev_env(rel):
             continue

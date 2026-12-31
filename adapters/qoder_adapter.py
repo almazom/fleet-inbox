@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Qoder Fail-Open Adapter & Active-Turn Busy Queue Guard (optional adapters / dispatch adapters, notification adapters).
+"""Qoder fail-open adapter and active-turn busy queue guard.
 
 Pure Python 3 stdlib adapter implementing:
 1. Qoder fail-open wrapper (`QoderAdapter`) probing `http://localhost:4025/health` with

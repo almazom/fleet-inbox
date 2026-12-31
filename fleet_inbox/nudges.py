@@ -1,6 +1,6 @@
 """Zero-LLM 5-minute stall/waiting nudge detector, quiet-hours hold, and cold .ndjson.zst archiver.
 
-Design invariants (security and nudges / cold archiver):
+Design invariants:
 - Zero LLM calls: deterministic concise status templates only.
 - Persistent dedup in `inbox_nudges(msg_id, state_epoch, channel)` prevents double-nudges across restarts.
 - `18:00–08:00` in `FLEET_INBOX_DEFAULT_TZ` (UTC by default) quiet-hours hold suppresses non-P0 external pushes; `P0` bypasses 24/7.

@@ -1,4 +1,4 @@
-"""Signed Atomic Maildir Spool Fallback (CLI transport / spool transport).
+"""Signed atomic Maildir spool for offline and sandboxed producers.
 
 Design invariants:
 - Directory layout: `<spool_dir>/{tmp,new,cur,dead}` (`0700` dirs, `0600` files).

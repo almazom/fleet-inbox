@@ -1,4 +1,4 @@
-"""Universal `fleet-inbox` CLI (CLI transport).
+"""Command-line interface for fleet-inbox.
 
 Pure Python 3 stdlib CLI with deterministic exit codes, single-line `--json`
 machine envelope, and selectable transport (`--transport auto|uds|http|maildir|sqlite`)

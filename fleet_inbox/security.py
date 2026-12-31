@@ -1,4 +1,4 @@
-"""v1.1 Security Hardening: HMAC keys, scoped capability tokens, UDS peer PID & ACL, nonce XML fence.
+"""Security hardening: HMAC keys, scoped tokens, UDS peer identity, ACL, and XML fencing.
 
 Design invariants:
 - Dedicated HMAC key (`~/.fleet-inbox/hmac.key`, 0600), NEVER auto-created unless explicitly requested (`create=True`).

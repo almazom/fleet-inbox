@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DSH Harness Adapter (optional adapters / DSH adapter).
+"""DSH harness adapter.
 
 Pure Python 3 stdlib adapter for `dsh` (`:3096`):
 1. Read-only DSH SQLite segment reader (`file:...?mode=ro`, codec 0 JSON & codec 1 zstd)
@@ -8,8 +8,7 @@ Pure Python 3 stdlib adapter for `dsh` (`:3096`):
 2. Active-vs-passive dedupe guard (`DshDedupeGuard`) that suppresses passive `turn/end`
    emission when an active `result_verdict` was already emitted during that turn, and
    routes passive `turn/end` (`confidence=None`) strictly to `role:meta-manager`.
-3. Non-blocking HTTP RPC router (`DshRpcRouter`) calling DSH `:3096` directly (`<25ms`
-   queue mode, NEVER spawning 30s-blocking `dsh-session-send`):
+3. Non-blocking HTTP RPC router (`DshRpcRouter`) calling DSH directly in queue mode:
    - `rpc_correlation.rpc_method == "questions/answer"` -> POST `/questions/answer`
    - `rpc_correlation.rpc_method == "approval/respond"` -> POST `/approval/respond`
    - Normal deliveries -> POST `/session/prompt` (`mode="queue"`) with 64-bit nonce XML fence.

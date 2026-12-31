@@ -5,8 +5,8 @@ Hard contract:
   - `vl emit --service fleet-inbox` runs via `subprocess.run(..., timeout=2.0)` inside a non-daemon
     worker thread (non-blocking `.start()` at call time; joined at process exit bounded by timeout)
     gated by a non-blocking bounded semaphore (no zombie procs, no thread pileups).
-  - VictoriaMetrics pushes follow house convention (`host_harness_upgrades_total` pattern in
-    host application): value `1 <now_ms>` lines POSTed to `/api/v1/import/prometheus` with timeout
+  - VictoriaMetrics pushes use Prometheus text exposition: value `1 <now_ms>` lines
+    POSTed to `/api/v1/import/prometheus` with timeout
     1.0s and `ProxyHandler({})` (localhost pushes never traverse HTTP_PROXY). Batch events emit
     `count` samples with distinct millisecond timestamps so `count_over_time()` is exact.
   - Low-cardinality VM invariant: the ONLY label on `fleet_inbox_events_total` is `event`

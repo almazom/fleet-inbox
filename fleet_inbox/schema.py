@@ -591,7 +591,7 @@ def validate_envelope(env: Any) -> dict[str, Any]:
 
 
 def build_voice_receipt(queue_position: int | None, worker_codename: str | None = None) -> str:
-    """Build deterministic short headphone-first queue receipt."""
+    """Build a deterministic short queue receipt."""
     if queue_position is None or queue_position <= 1:
         if worker_codename:
             receipt = f"Accepted, {worker_codename} is already on it."

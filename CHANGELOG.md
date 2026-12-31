@@ -16,7 +16,8 @@ First community-ready export.
 - Added `fleet_inbox.config` for portable defaults.
 - Parameterized SQLite, Maildir, socket, HMAC key, HTTP, and telemetry targets.
 - Made quiet hours timezone-aware and public-facing text English by default.
-- Added sanitized SVG identity and architecture assets aligned with the Frello for Agents family voice.
+- Added light/dark SVG identity and architecture assets plus Cyclops P0 story art aligned with the Frello for Agents family voice.
+- Polished public module docstrings and removed internal task/incident labels.
 - Added Linux/macOS CI, packaging smoke tests, CLI smoke tests, and a leak scanner.
 
 ### Verification

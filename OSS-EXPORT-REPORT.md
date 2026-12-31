@@ -2,15 +2,16 @@
 
 ## Verdict
 
-**GO for an operator-reviewed `gh repo create`.** The export is clean, installable, tested, and contains no detected personal, network, credential, or excluded-file artifacts. No remote was created and nothing was pushed.
+**GO for export quality; HOLD for pushing the local docstring polish until the operator confirms the existing public repository.** The export is clean, installable, tested, and contains no detected personal, network, credential, or excluded-file artifacts. This task did not create a remote or push. The existing `origin/main` is `0ee6cd4`; local `main` contains an additional unpushed documentation-polish commit.
 
 ## Export
 
 - Path: `~/projects/fleet-inbox-oss-export`
 - Branch: `main`
-- History: fresh `git init`; one local initial commit
-- Public files: 46, including this report
+- Public files: 50, including this report
 - Runtime dependencies: none
+- Public origin: `origin/main` at `0ee6cd4`
+- Local state: one additional unpushed docstring-polish commit
 
 ## Measured verification
 
@@ -22,7 +23,9 @@
 | CLI smoke | **PASS** | installed `fleet-inbox --help`, 43 lines |
 | Wheel build | **PASS** | `fleet_inbox-0.1.0-py3-none-any.whl` |
 | Two-actor lifecycle | **PASS** | send → poll → claim → ack → done; P0 steer queues first |
+| README quickstart | **PASS** | executable `CLAIM_JSON` flow, including hostile ambient spool configuration |
 | MCP/shell syntax | **PASS** | `node --check`, `bash -n` |
+| SVG assets | **PASS** | all SVG files parse as XML; light/dark story art inspected |
 | Generic leak scan | **0 content hits + 0 artifact hits** | 13 exact regexes plus forbidden-path rules printed by `tools/leak_scan.py` |
 | Private denylist scan | **0 hits** | 6 exact regexes printed by the private audit run |
 | Scanner controls | **PASS** | 13 positive regex controls + 4 path controls + 1 negative regex control; synthetic artifact tree failed with rc=1 and 3 hits |
@@ -48,15 +51,26 @@ This is an itemized export self-audit, not an external certification.
 
 ## Family brand benchmark
 
-The public Frello for Agents repository was reviewed before final polish. The export now follows the same family voice: centered identity and one-line pitch, flat black/white/blue palette, serif accent, problem → idea → rules → quickstart → architecture storytelling, concise docstrings, and no placeholder text.
+The public Frello for Agents repository was reviewed directly at `~/temp/frello-for-agents`, including `README.md`, `LICENSE`, `assets/`, architecture docs, contributing guide, and source docstrings.
+
+The export matches the family voice and visual system:
+
+- centered identity and one-line pitch;
+- flat black/white/royal-blue palette with serif accent;
+- light/dark logo, hero, architecture, and Cyclops story art;
+- problem → idea → four rules → quickstart → architecture → go-deeper storytelling;
+- executable quickstart with no placeholder tokens;
+- concise public module docstrings with no internal task or incident labels;
+- MIT license text aligned with the sibling project.
 
 ## Subtle items for human glance
 
-1. Linux CI is defined but was not executed on this macOS host.
-2. Unix peer-PID identity is macOS-specific; other platforms should use tokens.
-3. The repository owner, public name, and visibility still require operator choice.
-4. The 97/100 badge is the self-audit above, not a third-party security certification.
-5. The known-secret scrubber is defense in depth, not DLP.
+1. `origin/main` already exists at `0ee6cd4`; the local docstring-polish commit is unpushed. Confirm public-repository intent before any push.
+2. Linux CI is defined but was not executed on this macOS host.
+3. Unix peer-PID identity is macOS-specific; other platforms should use tokens.
+4. Confirm the intended owner, name, and visibility of the existing origin.
+5. The 97/100 score is an itemized self-audit, not a third-party security certification.
+6. The known-secret scrubber is defense in depth, not DLP.
 
 ## Excluded from the public tree
 
@@ -66,7 +80,7 @@ Private operational evidence, field notes, fleet-only wave/quota/delegate script
 
 - Linux execution and the hosted GitHub Actions matrix.
 - External security review or formal vulnerability disclosure process.
-- Public repository creation, visibility, and push, which are intentionally deferred to the operator.
+- Who created and pushed the existing origin; further publish authority remains with the operator.
 
 ## Proof files
 
@@ -76,3 +90,6 @@ Private operational evidence, field notes, fleet-only wave/quota/delegate script
 - [CI workflow](.github/workflows/ci.yml)
 - [Leak scanner](tools/leak_scan.py)
 - [Changelog](CHANGELOG.md)
+- [Hero banner](assets/hero-banner.svg)
+- [Architecture](assets/architecture.svg)
+- [Logo mark](assets/logo-mark.svg)

@@ -1,4 +1,4 @@
-"""SQLite WAL Persistent Priority Queue Engine (durable queue).
+"""Durable SQLite WAL priority queue engine.
 
 Pure Python 3 stdlib implementation with:
 - WAL + synchronous=NORMAL + busy_timeout=5000 + foreign_keys=ON

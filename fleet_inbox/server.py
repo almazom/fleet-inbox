@@ -1,4 +1,4 @@
-"""Lightweight Thread-Safe UDS + Loopback HTTP/SSE Inbox Server (server and MCP API).
+"""Thread-safe Unix socket and loopback HTTP/SSE inbox server.
 
 Design invariants:
 - Pure Python 3 stdlib (`socket`, `selectors`, `http.server`, `threading`).
