@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local inbox state
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+spool/
+run/
+*.key
+*.token
+*.pem
+id_rsa*
+.env
+.env.*
+
+# Private operational material
+evidence/
+FIELD-NOTES.md
+OSS-AUDIT.md
+.frello-*/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
