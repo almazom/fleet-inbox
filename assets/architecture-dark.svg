@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="fleet-inbox architecture: producer, identity and ACL, signed Maildir, SQLite priority queue, leases, dead-letter queue, and worker">
+  <title>fleet-inbox architecture</title>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#4493F8"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#8B949E"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="420" fill="#0D1117"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="418.5" fill="none" stroke="#30363D" stroke-width="1.5"/>
+
+  <text x="600" y="46" text-anchor="middle" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="24" font-weight="700" letter-spacing="0.4">Agent Mailroom Architecture</text>
+
+  <g>
+    <rect x="44" y="158" width="144" height="72" rx="12" fill="#161B22" stroke="#E6EDF3" stroke-width="2.5"/>
+    <text x="116" y="201" text-anchor="middle" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="20" font-weight="700">Producer</text>
+  </g>
+
+  <line x1="188" y1="194" x2="256" y2="194" stroke="#4493F8" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+
+  <g>
+    <rect x="262" y="140" width="174" height="108" rx="12" fill="#13233A" stroke="#4493F8" stroke-width="2.5"/>
+    <text x="349" y="181" text-anchor="middle" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="20" font-weight="700">Identity + ACL</text>
+    <text x="349" y="211" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">scoped HMAC tokens</text>
+  </g>
+
+  <line x1="436" y1="194" x2="504" y2="194" stroke="#4493F8" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+
+  <g>
+    <rect x="510" y="140" width="180" height="108" rx="12" fill="#161B22" stroke="#E6EDF3" stroke-width="2.5"/>
+    <text x="600" y="181" text-anchor="middle" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="20" font-weight="700">Signed Maildir</text>
+    <text x="600" y="211" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">tmp → new → cur → dead</text>
+  </g>
+
+  <line x1="690" y1="194" x2="758" y2="194" stroke="#4493F8" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+
+  <g>
+    <rect x="764" y="96" width="236" height="196" rx="16" fill="#13233A" stroke="#4493F8" stroke-width="2.5"/>
+    <text x="882" y="128" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" letter-spacing="0.8">SQLITE WAL QUEUE</text>
+    <rect x="788" y="150" width="188" height="44" rx="9" fill="#0D5CAB"/>
+    <text x="882" y="178" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700">P0 · urgent steer</text>
+    <rect x="788" y="210" width="188" height="44" rx="9" fill="#0D1117" stroke="#6E7681" stroke-width="1.8"/>
+    <text x="882" y="238" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="600">P2 · routine work</text>
+  </g>
+
+  <line x1="1000" y1="194" x2="1054" y2="194" stroke="#4493F8" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+
+  <g>
+    <rect x="1060" y="158" width="108" height="72" rx="12" fill="#E6EDF3"/>
+    <text x="1114" y="201" text-anchor="middle" fill="#0D1117" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="19" font-weight="700">Worker</text>
+  </g>
+
+  <path d="M882 292 L882 330 L600 330 L600 256" fill="none" stroke="#8B949E" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <rect x="618" y="306" width="248" height="48" rx="10" fill="#161B22" stroke="#8B949E" stroke-width="1.8"/>
+  <text x="742" y="337" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">TTL · backoff · dead-letter</text>
+
+  <text x="600" y="388" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">Idempotency keys · monotonic lease fences · bounded drains · pre-WAL redaction</text>
+</svg>

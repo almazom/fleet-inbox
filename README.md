@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/hero-banner.svg" alt="fleet-inbox for agents" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-banner-dark.svg">
+    <img src="assets/hero-banner.svg" alt="fleet-inbox for agents" width="100%">
+  </picture>
 </p>
 
 <p align="center">
@@ -10,7 +13,7 @@
   <img src="https://img.shields.io/badge/v0.1.0-0d5cab?style=flat-square" alt="v0.1.0">
   <img src="https://img.shields.io/badge/python-3.11%2B-141413?style=flat-square" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/runtime_deps-0-0d5cab?style=flat-square" alt="Zero runtime dependencies">
-  <img src="https://img.shields.io/badge/audit-97%2F100_GO-141413?style=flat-square" alt="Export self-audit: 97 out of 100 GO">
+  <img src="https://img.shields.io/badge/transports-sqlite%20%7C%20maildir%20%7C%20uds%20%7C%20http-141413?style=flat-square" alt="SQLite, Maildir, UDS, HTTP transports">
   <img src="https://img.shields.io/badge/MIT-0d5cab?style=flat-square" alt="MIT">
 </p>
 
@@ -21,6 +24,13 @@
 Agent work moves faster than human attention.
 
 Chat threads forget. Retries duplicate. Offline workers lose context. Urgent steer messages get buried under routine progress reports.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/inbox-story-dark.jpg">
+    <img src="assets/inbox-story-light.jpg" alt="A calm cyclops courier carries a royal-blue P0 envelope straight past a chaotic pile of chat bubbles and overflowing trays" width="760">
+  </picture>
+</p>
 
 ### The idea
 
@@ -96,7 +106,10 @@ fleet-inbox send \
 ### Architecture
 
 <p align="center">
-  <img src="assets/architecture.svg" alt="fleet-inbox architecture: ingress, identity, Maildir, SQLite priority queue, leases, and workers" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
+    <img src="assets/architecture.svg" alt="fleet-inbox architecture: producer, identity and ACL, signed Maildir, SQLite priority queue, leases, dead-letter queue, and worker" width="100%">
+  </picture>
 </p>
 
 `fleet-inbox` keeps the transport boring and the semantics strict.
@@ -138,9 +151,30 @@ All defaults are portable and can be overridden without code changes.
 | `FLEET_INBOX_TOKEN` | unset | Scoped bearer capability token |
 | `FLEET_INBOX_OBS_DISABLE` | unset | Set `1` to disable optional telemetry |
 
-### MCP
+### Works with every agent harness
 
-The zero-dependency Node ESM bridge in [`mcp/fleet-inbox-mcp.mjs`](mcp/fleet-inbox-mcp.mjs) exposes send, poll, claim, ack, done, nack, and status tools over stdio. It pins the configured database and transport to avoid split-brain between spooled sends and SQLite reads.
+| Harness | Transport | Setup |
+|---|---|---|
+| **Claude Code** | stdio MCP | Drop the snippet below into `.mcp.json` |
+| **DeepSeek Harness (`DSH`)** | stdio MCP / CLI | Register `mcp/fleet-inbox-mcp.mjs` or call `fleet-inbox` |
+| **Any stdio MCP client** (Cursor, Codex, Antigravity, OpenCode, Kimi, ZCode) | stdio MCP | Zero-dep Node ESM bridge — no Python MCP SDK needed |
+
+```json
+{
+  "mcpServers": {
+    "fleet-inbox": {
+      "command": "node",
+      "args": ["mcp/fleet-inbox-mcp.mjs"],
+      "env": {
+        "FLEET_INBOX_DB": "~/.fleet-inbox/inbox.db",
+        "FLEET_INBOX_TRANSPORT": "sqlite"
+      }
+    }
+  }
+}
+```
+
+The bridge in [`mcp/fleet-inbox-mcp.mjs`](mcp/fleet-inbox-mcp.mjs) exposes `send`, `poll`, `claim`, `ack`, `done`, `nack`, and `status` over stdio, pinned to the configured database and transport to prevent split-brain between spooled sends and SQLite reads.
 
 ### Security summary
 
@@ -156,12 +190,13 @@ Read [`SECURITY.md`](SECURITY.md) before deploying.
 
 ### Go deeper
 
-- [Architecture & semantics](README.md#architecture)
-- [Configuration](README.md#configuration)
 - [MCP bridge](mcp/fleet-inbox-mcp.mjs)
 - [Security policy](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 - [MIT License](LICENSE)
 
+<p align="center">
+  <img src="assets/logo-mark.svg" alt="fleet-inbox mark" width="44">
+</p>
 <p align="center"><em>Durable work. Clear priorities. No silent loss.</em></p>
