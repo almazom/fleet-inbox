@@ -1,7 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-banner-dark.svg">
-    <img src="assets/hero-banner.svg" alt="fleet-inbox for agents" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-banner.svg" />
+    <img src="assets/hero-banner.svg" alt="fleet-inbox for agents" width="440" />
   </picture>
 </p>
 
@@ -27,8 +28,9 @@ Chat threads forget. Retries duplicate. Offline workers lose context. Urgent ste
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/inbox-story-dark.jpg">
-    <img src="assets/inbox-story-light.jpg" alt="A calm cyclops courier carries a royal-blue P0 envelope straight past a chaotic pile of chat bubbles and overflowing trays" width="760">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/inbox-story-dark.jpg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/inbox-story-light.jpg" />
+    <img src="assets/inbox-story-light.jpg" alt="A calm cyclops courier carries a royal-blue P0 envelope straight past a chaotic tower of overflowing inbox trays, bells, and chat bubbles" width="760" />
   </picture>
 </p>
 
@@ -37,11 +39,10 @@ Chat threads forget. Retries duplicate. Offline workers lose context. Urgent ste
 One durable mailbox. Send work, claim it with a fence, steer it when priorities change, and close it with a verdict.
 
 ```text
-  producer ──► signed Maildir ──► SQLite priority queue ──► worker
-                    ▲                    │
-                    └──── offline bridge ─┘
-                                 │
-                          P0 steer overtakes P2
+  producer ──► signed Maildir ──► SQLite WAL queue ──(lease)──► worker
+                    ▲                    │  ▲                      │
+                    └── TTL / DLQ ───────┘  └── ack / done / nack ─┘
+                             P0 urgent steer overtakes P2
 ```
 
 ---
@@ -107,8 +108,9 @@ fleet-inbox send \
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
-    <img src="assets/architecture.svg" alt="fleet-inbox architecture: producer, identity and ACL, signed Maildir, SQLite priority queue, leases, dead-letter queue, and worker" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/architecture.svg" />
+    <img src="assets/architecture.svg" alt="fleet-inbox architecture: producer, identity and ACL, signed Maildir, SQLite WAL priority queue with P0 urgent steer overtaking P2 routine work, worker lease loop, and dead-letter branch" width="760" />
   </picture>
 </p>
 
@@ -155,9 +157,10 @@ All defaults are portable and can be overridden without code changes.
 
 | Harness | Transport | Setup |
 |---|---|---|
-| **Claude Code** | stdio MCP | Drop the snippet below into `.mcp.json` |
-| **DeepSeek Harness (`DSH`)** | stdio MCP / CLI | Register `mcp/fleet-inbox-mcp.mjs` or call `fleet-inbox` |
-| **Any stdio MCP client** (Cursor, Codex, Antigravity, OpenCode, Kimi, ZCode) | stdio MCP | Zero-dep Node ESM bridge — no Python MCP SDK needed |
+| **Claude Code** | Plugin + stdio MCP | [Plugin guide](integrations/claude-code/README.md) |
+| **DeepSeek Harness (`DSH`)** | Plugin bundle + stdio MCP | [DSH guide](integrations/dsh-plugin/README.md) |
+| **Cursor, Codex, Antigravity, OpenCode, Kimi, ZCode** | stdio MCP | [MCP contract](integrations/mcp/README.md) |
+| **Any CLI-capable agent** | Direct CLI | Install `fleet-inbox` and call the commands below |
 
 ```json
 {
