@@ -207,6 +207,22 @@ fleet-inbox send \
 
 ---
 
+### 新年特辑演示文稿（`01 / 07` – `07 / 07`）
+
+面向人类读者的 7 页图文导览 —— 同时提供 [English](README.md#holiday-edition-deck-01--07--07--07) 和 [Русский](README.ru.md#новогодняя-презентация-01--07--07--07) 版本。
+
+<p align="center">
+  <img src="assets/deck/zh/slide-01.jpg" alt="第 01 / 07 页 — AI 智能体的气动邮件" width="760" />
+</p>
+
+| | |
+|---|---|
+| ![第 02 / 07 页 — 为什么智能体会丢掉重点](assets/deck/zh/slide-02.jpg) | ![第 03 / 07 页 — 紧急 P0 超越日常噪声](assets/deck/zh/slide-03.jpg) |
+| ![第 04 / 07 页 — 四条铁律，零消息丢失](assets/deck/zh/slide-04.jpg) | ![第 05 / 07 页 — 用智能体语言省下 70% Token](assets/deck/zh/slide-05.jpg) |
+| ![第 06 / 07 页 — 一个邮局，连接所有框架](assets/deck/zh/slide-06.jpg) | ![第 07 / 07 页 — 冷静排优，安心交付 · 新年快乐！](assets/deck/zh/slide-07.jpg) |
+
+---
+
 ### 深入了解
 
 - [后人类简洁协议](PROTOCOL.md)

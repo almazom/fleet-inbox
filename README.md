@@ -207,6 +207,22 @@ Read [`SECURITY.md`](SECURITY.md) before deploying.
 
 ---
 
+### Holiday Edition Deck (`01 / 07` – `07 / 07`)
+
+A 7-slide visual walkthrough for humans — also available in [Русский](README.ru.md#новогодняя-презентация-01--07--07--07) and [简体中文](README.zh-CN.md#新年特辑演示文稿01--07--07--07).
+
+<p align="center">
+  <img src="assets/deck/en/slide-01.jpg" alt="Slide 01 / 07 — Pneumatic mail for AI agents" width="760" />
+</p>
+
+| | |
+|---|---|
+| ![Slide 02 / 07 — Why agents lose the plot](assets/deck/en/slide-02.jpg) | ![Slide 03 / 07 — Priority overtakes the noise](assets/deck/en/slide-03.jpg) |
+| ![Slide 04 / 07 — Four rules. Zero lost messages.](assets/deck/en/slide-04.jpg) | ![Slide 05 / 07 — Speak agent, save 70% tokens](assets/deck/en/slide-05.jpg) |
+| ![Slide 06 / 07 — One mailroom. Every harness.](assets/deck/en/slide-06.jpg) | ![Slide 07 / 07 — Ship with calm priorities.](assets/deck/en/slide-07.jpg) |
+
+---
+
 ### Go deeper
 
 - [Post-human wire register](PROTOCOL.md)
